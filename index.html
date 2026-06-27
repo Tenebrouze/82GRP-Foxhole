@@ -3,342 +3,801 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>82ème Régiment de Grenadier à Pied - Holdfast</title>
-    <link rel="stylesheet" href="style.css">
+    <title>82ème Régiment Colonial - Foxhole</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #0a0e27;
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+
+        /* ========== HEADER ========== */
+        header {
+            background: linear-gradient(135deg, #1a2347 0%, #0f1428 100%);
+            border-bottom: 3px solid #d4af37;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #d4af37;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        nav a {
+            color: #e0e0e0;
+            text-decoration: none;
+            margin-left: 2rem;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: #d4af37;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+
+        /* ========== HERO SECTION ========== */
+        .hero {
+            background: linear-gradient(135deg, #0f1428 0%, #1a2347 50%, #0f1428 100%);
+            background-image: 
+                linear-gradient(135deg, rgba(15, 20, 40, 0.8), rgba(26, 35, 71, 0.8)),
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="rgba(212,175,55,0.1)"/><circle cx="80" cy="80" r="2" fill="rgba(212,175,55,0.1)"/></svg>');
+            padding: 8rem 2rem;
+            text-align: center;
+            border-bottom: 3px solid #d4af37;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.05) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            color: #d4af37;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+            letter-spacing: 2px;
+            animation: fadeInDown 1s ease;
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            color: #a0a0ff;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.2s backwards;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.4s backwards;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #d4af37;
+            color: #0f1428;
+            border: 2px solid #d4af37;
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            color: #d4af37;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #d4af37;
+            border: 2px solid #d4af37;
+        }
+
+        .btn-secondary:hover {
+            background: #d4af37;
+            color: #0f1428;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ========== SECTIONS ========== */
+        section {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: #d4af37;
+            margin-bottom: 2rem;
+            text-align: center;
+            border-bottom: 2px solid #d4af37;
+            padding-bottom: 1rem;
+        }
+
+        /* ========== PRÉSENTATION ========== */
+        .presentation {
+            background: linear-gradient(135deg, #1a2347 0%, #0f1428 100%);
+            padding: 3rem;
+            border-left: 5px solid #d4af37;
+            border-radius: 5px;
+            margin-top: 2rem;
+        }
+
+        .presentation p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        /* ========== ORGANIGRAMME ========== */
+        .org-chart {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .org-card {
+            background: linear-gradient(135deg, #1a2347 0%, #0f1428 100%);
+            border: 2px solid #d4af37;
+            padding: 2rem;
+            text-align: center;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        .org-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .org-card .rank {
+            color: #d4af37;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .org-card .name {
+            font-size: 1.3rem;
+            color: #e0e0e0;
+            margin: 0.5rem 0;
+            font-weight: bold;
+        }
+
+        .org-card .role {
+            color: #a0a0ff;
+            font-size: 0.95rem;
+        }
+
+        /* ========== CARTE INTERACTIVE ========== */
+        .map-container {
+            background: #0f1428;
+            border: 3px solid #d4af37;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-top: 2rem;
+            position: relative;
+        }
+
+        #foxhole-map {
+            width: 100%;
+            height: 600px;
+            background: linear-gradient(135deg, #1a3a1a 0%, #2d5a2d 100%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        .map-controls {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            display: flex;
+            gap: 0.5rem;
+            z-index: 10;
+        }
+
+        .map-btn {
+            padding: 0.5rem 1rem;
+            background: #d4af37;
+            color: #0f1428;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            border-radius: 3px;
+            transition: all 0.3s;
+        }
+
+        .map-btn:hover {
+            background: #e0c86f;
+            transform: scale(1.05);
+        }
+
+        .marker {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid white;
+        }
+
+        .marker:hover {
+            transform: scale(1.2);
+        }
+
+        .marker-colonial {
+            background: #4169e1;
+            color: white;
+        }
+
+        .marker-warden {
+            background: #ff4444;
+            color: white;
+        }
+
+        .marker-info {
+            background: #d4af37;
+            color: #0f1428;
+            padding: 0.5rem 1rem;
+            border-radius: 3px;
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            white-space: nowrap;
+            font-size: 0.85rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .marker:hover .marker-info {
+            opacity: 1;
+        }
+
+        /* ========== OPÉRATIONS ========== */
+        .operations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .op-card {
+            background: linear-gradient(135deg, #1a2347 0%, #0f1428 100%);
+            border: 2px solid #d4af37;
+            padding: 2rem;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        .op-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .op-card .date {
+            color: #d4af37;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .op-card .title {
+            color: #e0e0e0;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .op-card .status {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 3px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        .status-planning {
+            background: #d4af37;
+            color: #0f1428;
+        }
+
+        .status-ongoing {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        .status-completed {
+            background: #51cf66;
+            color: #0f1428;
+        }
+
+        /* ========== STATISTIQUES ========== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #d4af37 0%, #b8941e 100%);
+            padding: 2rem;
+            text-align: center;
+            border-radius: 5px;
+            color: #0f1428;
+        }
+
+        .stat-card .number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card .label {
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ========== RECRUTEMENT ========== */
+        .recruitment-form {
+            background: linear-gradient(135deg, #1a2347 0%, #0f1428 100%);
+            padding: 3rem;
+            border: 2px solid #d4af37;
+            border-radius: 5px;
+            max-width: 600px;
+            margin: 2rem auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: #d4af37;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            background: #0f1428;
+            border: 2px solid #d4af37;
+            color: #e0e0e0;
+            border-radius: 3px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 1rem;
+            background: #d4af37;
+            color: #0f1428;
+            border: none;
+            border-radius: 3px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .form-submit:hover {
+            background: #e0c86f;
+            transform: scale(1.02);
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            background: linear-gradient(135deg, #0f1428 0%, #1a2347 100%);
+            border-top: 3px solid #d4af37;
+            padding: 3rem 2rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-content p {
+            margin-bottom: 1rem;
+        }
+
+        .discord-link {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: #5865f2;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 1rem;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .discord-link:hover {
+            background: #4752c4;
+            transform: scale(1.05);
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.1rem;
+            }
+
+            nav a {
+                margin-left: 1rem;
+                font-size: 0.9rem;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+            }
+
+            #foxhole-map {
+                height: 400px;
+            }
+        }
+    </style>
 </head>
 <body>
     <!-- ========== HEADER ========== -->
     <header>
         <div class="header-container">
-            <div class="logo">
-                <div class="logo-img">⚜</div>
-                82 GRP
-            </div>
+            <div class="logo">🎖️ 82ème Régiment</div>
             <nav>
-                <a href="#about">LE RÉGIMENT</a>
-                <a href="#compagnies">COMPAGNIES</a>
-                <a href="#trailer">TRAILER</a>
-                <a href="#histoire">HISTOIRE</a>
-                <a href="#contact">REJOINDRE</a>
-                <a href="https://discord.gg/VOTRE_LIEN" class="discord-btn" target="_blank">DISCORD</a>
+                <a href="#presentation">Présentation</a>
+                <a href="#organigramme">Organigramme</a>
+                <a href="#carte">Carte</a>
+                <a href="#operations">Opérations</a>
+                <a href="#recrutement">Recrutement</a>
             </nav>
         </div>
     </header>
 
-    <!-- ========== HERO ========== -->
+    <!-- ========== HERO SECTION ========== -->
     <section class="hero">
         <div class="hero-content">
-            <h1>82E RGP</h1>
-            <p>Régiment de Grenadier à Pied</p>
-            <div class="hero-motto">
-                <span class="motto-item">🎖️ Honneur</span>
-                <span class="motto-item">⚔️ Courage</span>
-                <span class="motto-item">📋 Discipline</span>
-            </div>
-            <a href="#about" class="hero-btn">Découvrir</a>
-        </div>
-    </section>
-
-    <!-- ========== ABOUT ========== -->
-    <section id="about">
-        <div class="section-title">QUI SOMMES-NOUS</div>
-        <h2>Le 82E Régiment de Grenadier à Pied</h2>
-
-        <div class="about-content">
-            <div class="about-text">
-                <h3>Une Unité de Renom</h3>
-                <p>Le 82ème Régiment de Grenadier à Pied est l'une des plus anciennes et prestigieuses unités militaires d'Europe. Fondé au cœur de l'Empire, il a participé à tous les grands conflits qui ont façonné notre continent.</p>
-                <p>Avec plus de deux siècles d'histoire, le régiment symbolise l'honneur militaire, le courage face à l'adversité et la discipline inébranlable. Ses soldats sont formés aux plus hauts standards et prêts à servir.</p>
-            </div>
-            <div class="values">
-                <div class="value-card">
-                    <h4>🎖️ Honneur</h4>
-                    <p>Chaque soldat porte l'honneur du régiment avec fierté et distinction.</p>
-                </div>
-                <div class="value-card">
-                    <h4>⚔️ Courage</h4>
-                    <p>Face aux défis, nos guerriers ne fléchissent jamais et avancent.</p>
-                </div>
-                <div class="value-card">
-                    <h4>📋 Discipline</h4>
-                    <p>L'ordre et la structure sont les fondements de notre force collective.</p>
-                </div>
+            <h1>⚔️ 82ème RÉGIMENT COLONIAL ⚔️</h1>
+            <p class="subtitle">Pro Patria Libertas - Pour la Patrie et la Liberté</p>
+            <div class="hero-buttons">
+                <a href="#recrutement" class="btn btn-primary">Rejoindre</a>
+                <a href="https://discord.gg/dYntFu9KgY" target="_blank" class="btn btn-secondary">Discord</a>
             </div>
         </div>
     </section>
 
-    <!-- ========== COMPAGNIES ========== -->
-    <section id="compagnies">
-        <div class="section-title">HIÉRARCHIE MILITAIRE</div>
-        <h2>Grades du Régiment</h2>
+    <!-- ========== PRÉSENTATION ========== -->
+    <section id="presentation">
+        <h2>Présentation du Régiment</h2>
+        <div class="presentation">
+            <p>
+                <strong>Bienvenue soldat !</strong> Le 82ème Régiment Colonial est une unité militaire d'élite 
+                dévouée à la défense des territoires coloniaux. Nous combattons pour la liberté et la 
+                justice face aux forces ennemies des Wardens.
+            </p>
+            <p>
+                Notre régiment se distingue par son <strong>discipline exemplaire</strong>, son 
+                <strong>esprit de camaraderie</strong> et sa <strong>détermination sans faille</strong>. 
+                Chaque soldat est une pierre angulaire de notre victoire collective.
+            </p>
+            <p>
+                Engagés dans les champs de bataille de Foxhole, nous défendons chaque tranchée, 
+                chaque bunker, chaque territoire sacré. <strong>L'honneur nous guide, la victoire nous appelle !</strong>
+            </p>
+        </div>
+    </section>
 
-        <div class="compagnies-grid">
-            <!-- 1ER CORPS -->
-            <div class="compagnie-card">
-                <h4>1ER CORPS - ARTILLERIE</h4>
-                <p>« Du tonnerre naît la victoire »</p>
-                <div class="hierarchy">
-                    <div class="rank">
-                        <span class="rank-title">Général d'Artillerie</span>
-                        <span>Chef de Corps</span>
-                    </div>
-                    <div class="rank">
-                        <span class="rank-title">Colonel</span>
-                        <span>Chef de Batterie</span>
-                    </div>
-                    <div class="rank">
-                        <span class="rank-title">Sergent-Chef</span>
-                        <span>Chef de Section</span>
-                    </div>
-                    <div class="rank">
-                        <span class="rank-title">Canonnier</span>
-                        <span>Servant de Pièce</span>
-                    </div>
-                </div>
-                <div class="compagnie-motto">Maîtrise du feu et puissance offensive du régiment</div>
+    <!-- ========== ORGANIGRAMME ========== -->
+    <section id="organigramme">
+        <h2>Organigramme</h2>
+        <div class="org-chart">
+            <div class="org-card">
+                <div class="rank">Colonel</div>
+                <div class="name">[À Déterminer]</div>
+                <div class="role">Commandant Suprême</div>
             </div>
-
-            <!-- 2ÈME CORPS -->
-            <div class="compagnie-card">
-                <h4>2ÈME CORPS - INFANTERIE</h4>
-                <p>« Là où nous passons le silence suit »</p>
-                <div class="hierarchy">
-                    <div class="rank">
-                        <span class="rank-title">Commandant</span>
-                        <span>Chef du Corps</span>
-                    </div>
-                    <div class="rank">
-                        <span class="rank-title">Major</span>
-                        <span>Officier de terrain</span>
-                    </div>
-                    <div class="rank">
-                        <span class="rank-title">Marie Louise</span>
-                        <span>Soldat du Rang</span>
-                    </div>
-                    <div class="rank">
-                        <span class="rank-title">Voltigeur</span>
-                        <span>Combattant Élite</span>
-                    </div>
-                </div>
-                <div class="compagnie-motto">L'épine dorsale du régiment, flexibilité et adaptabilité</div>
+            <div class="org-card">
+                <div class="rank">Major</div>
+                <div class="name">[À Déterminer]</div>
+                <div class="role">Officier d'État-Major</div>
             </div>
-
-            <!-- 3ÈME CORPS -->
-            <div class="compagnie-card">
-                <h4>3ÈME CORPS - GARDE & CAVALERIE</h4>
-                <p>« La Garde meurt mais ne se rend pas ! »</p>
-                <div class="hierarchy">
-                    <div class="rank">
-                        <span class="rank-title">Général de Cavalerie</span>
-                        <span>Commandant Suprême</span>
-                    </div>
-                    <div class="rank">
-                        <span class="rank-title">Colonel</span>
-                        <span>Chef de Régiment</span>
-                    </div>
-                    <div class="rank">
-                        <span class="rank-title">Capitaine</span>
-                        <span>Chef d'Escadron</span>
-                    </div>
-                    <div class="rank">
-                        <span class="rank-title">Cavalier</span>
-                        <span>Guerrier Monté</span>
-                    </div>
-                </div>
-                <div class="compagnie-motto">L'élite du régiment, mobilité et puissance de choc</div>
+            <div class="org-card">
+                <div class="rank">Capitaine</div>
+                <div class="name">[À Déterminer]</div>
+                <div class="role">Chef de Compagnie</div>
+            </div>
+            <div class="org-card">
+                <div class="rank">Sergent</div>
+                <div class="name">[À Déterminer]</div>
+                <div class="role">Chef de Peloton</div>
             </div>
         </div>
     </section>
 
-    <!-- ========== TRAILER ========== -->
-    <section id="trailer">
-        <div class="section-title">VIDÉO OFFICIELLE</div>
-        <h2>Trailer du Régiment</h2>
-        <p>Découvrez l'épopée du 82ème Régiment de Grenadier à Pied en images et en son.</p>
-
-        <h3>L'Héritage de la Gloire</h3>
-        <p>Ce trailer présente le 82ème Régiment dans Holdfast: Nations At War. Voyez comment nos grenadiers combattent avec honneur et distinction sur tous les champs de bataille.</p>
-
-        <div class="video-container">
-            <iframe src="https://www.youtube.com/embed/VOTRE_VIDEO_ID" 
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                    allowfullscreen>
-            </iframe>
+    <!-- ========== CARTE INTERACTIVE ========== -->
+    <section id="carte">
+        <h2>Carte Interactive Foxhole</h2>
+        <div class="map-container">
+            <div id="foxhole-map">
+                <div class="map-controls">
+                    <button class="map-btn" onclick="resetMap()">🔄 Réinitialiser</button>
+                </div>
+            </div>
         </div>
+        <p style="text-align: center; margin-top: 1rem; color: #a0a0ff;">
+            💙 Spawn Colonial | 🔴 Spawn Warden | Survolez les marqueurs pour plus de détails
+        </p>
+    </section>
 
-        <div class="trailer-info">
-            <div class="trailer-stat">
-                <div class="trailer-stat-value">1:12</div>
-                <div>Durée</div>
+    <!-- ========== OPÉRATIONS ========== -->
+    <section id="operations">
+        <h2>Calendrier des Opérations</h2>
+        <div class="operations-grid">
+            <div class="op-card">
+                <div class="date">🚀 À VENIR</div>
+                <div class="title">Opération Frost</div>
+                <div class="status status-planning">En Planification</div>
+                <p style="margin-top: 1rem; font-size: 0.9rem;">
+                    Une offensive majeure pour conquérir les territoire du nord. 
+                    Les détails seront révélés à l'approche du lancement.
+                </p>
             </div>
-            <div class="trailer-stat">
-                <div class="trailer-stat-value">Janvier 2026</div>
-                <div>Publié</div>
+            <div class="op-card">
+                <div class="date">🚀 À VENIR</div>
+                <div class="title">Opération Sunrise</div>
+                <div class="status status-planning">En Planification</div>
+                <p style="margin-top: 1rem; font-size: 0.9rem;">
+                    Une attaque coordonnée à l'aube pour briser les lignes ennemies. 
+                    À confirmer avec les autres régiments alliés.
+                </p>
             </div>
-            <div class="trailer-stat">
-                <div class="trailer-stat-value">HD 1080p</div>
-                <div>Qualité</div>
+            <div class="op-card">
+                <div class="date">🚀 À VENIR</div>
+                <div class="title">Opération Défense</div>
+                <div class="status status-planning">En Planification</div>
+                <p style="margin-top: 1rem; font-size: 0.9rem;">
+                    Fortification des positions clés et défense en profondeur. 
+                    Préparation aux contre-attaques ennemies.
+                </p>
             </div>
         </div>
     </section>
 
-    <!-- ========== HISTOIRE ========== -->
-    <section id="histoire">
-        <div class="section-title">CHRONIQUE MILITAIRE</div>
-        <h2>Histoire du Régiment</h2>
-        <p class="histoire-intro">Depuis sa création sous l'Empire, le 82ème Régiment a forgé sa légende sur les champs de bataille d'Europe, portant haut les couleurs de la France.</p>
-
-        <div class="timeline">
-            <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="timeline-content">
-                    <div class="timeline-year">1804</div>
-                    <div class="timeline-title">Création du Régiment</div>
-                    <p>Fondé par décret impérial de Napoléon Bonaparte, le 82ème Régiment d'Infanterie de Ligne est constitué à Paris. Ses premiers soldats sont recrutés parmi les meilleurs grognards de l'Empire.</p>
-                    <span class="timeline-tag">Fondation</span>
-                </div>
+    <!-- ========== STATISTIQUES ========== -->
+    <section>
+        <h2>Statistiques du Régiment</h2>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="number">0</div>
+                <div class="label">Ennemis Éliminés</div>
             </div>
-
-            <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="timeline-content">
-                    <div class="timeline-year">1805</div>
-                    <div class="timeline-title">Campagne d'Austerlitz</div>
-                    <p>Le régiment participe à la célèbre bataille d'Austerlitz, l'une des plus grandes victoires de Napoléon. Ses grenadiers se distinguent par leur bravoure.</p>
-                    <span class="timeline-tag">Victoire</span>
-                </div>
+            <div class="stat-card">
+                <div class="number">0</div>
+                <div class="label">Victoires</div>
             </div>
-
-            <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="timeline-content">
-                    <div class="timeline-year">1812</div>
-                    <div class="timeline-title">Campagne de Russie</div>
-                    <p>Le régiment participe à la désastreuse campagne de Russie. Affrontant le froid sibérien et la Grande Armée russe, ses soldats font preuve d'un courage exemplaire.</p>
-                    <span class="timeline-tag">Épreuve</span>
-                </div>
+            <div class="stat-card">
+                <div class="number">0%</div>
+                <div class="label">Territoire Contrôlé</div>
             </div>
-
-            <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="timeline-content">
-                    <div class="timeline-year">1815</div>
-                    <div class="timeline-title">Waterloo et la Chute</div>
-                    <p>Le régiment combat avec acharnement aux côtés de l'Empereur à Waterloo. Malgré son courage inébranlable, il ne peut contenir la marée alliée.</p>
-                    <span class="timeline-tag">Défaite</span>
-                </div>
-            </div>
-
-            <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="timeline-content">
-                    <div class="timeline-year">1870</div>
-                    <div class="timeline-title">Guerre Franco-Prussienne</div>
-                    <p>Le régiment s'engage lors de la Guerre de 1870 contre la Prusse. Ses grenadiers combattent avec ténacité lors de la bataille de Sedan.</p>
-                    <span class="timeline-tag">Conflit</span>
-                </div>
-            </div>
-
-            <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="timeline-content">
-                    <div class="timeline-year">1914</div>
-                    <div class="timeline-title">Première Guerre Mondiale</div>
-                    <p>Le 82ème Régiment participe aux grandes offensives de la Grande Guerre. Leurs sacrifices contribuent à la victoire de 1918.</p>
-                    <span class="timeline-tag">Grande Guerre</span>
-                </div>
-            </div>
-
-            <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="timeline-content">
-                    <div class="timeline-year">1944</div>
-                    <div class="timeline-title">Débarquement et Libération</div>
-                    <p>Le régiment participe aux opérations de débarquement en Normandie. Ses soldats contribuent à la libération de la France.</p>
-                    <span class="timeline-tag">Libération</span>
-                </div>
-            </div>
-
-            <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="timeline-content">
-                    <div class="timeline-year">2026</div>
-                    <div class="timeline-title">Renaissance Moderne</div>
-                    <p>Le 82ème Régiment de Grenadier à Pied renaît de ses cendres dans Holdfast: Nations At War. Porteurs de sa riche histoire napoléonienne, les membres du régiment perpétuent les traditions d'excellence.</p>
-                    <span class="timeline-tag">Renouveau</span>
-                </div>
+            <div class="stat-card">
+                <div class="number">0</div>
+                <div class="label">Effectif Total</div>
             </div>
         </div>
-
-        <blockquote class="quote">
-            <p>« Un soldat du 82ème Régiment vaut cent ennemis ordinaires. Son courage est légende, sa discipline sans égale. Là où il passe, la victoire le suit. »</p>
-            <p class="quote-author">— Napoléon Bonaparte, 1806</p>
-        </blockquote>
     </section>
 
     <!-- ========== RECRUTEMENT ========== -->
-    <section id="contact">
-        <div class="section-title">RECRUTEMENT OUVERT</div>
-        <h2>Rejoindre le 82ème Régiment</h2>
-        <p class="contact-intro">Que vous soyez militaire expérimenté ou novice passionné, le 82ème Régiment de Grenadier à Pied vous accueille dans ses rangs.</p>
-
-        <div class="recruitment-process">
-            <div class="process-step">
-                <h4>1️⃣ Candidature</h4>
-                <p>Postule à l'Officiel</p>
-            </div>
-            <div class="process-step">
-                <h4>2️⃣ Entretien</h4>
-                <p>Rencontre au Staff</p>
-            </div>
-            <div class="process-step">
-                <h4>3️⃣ Entraînement</h4>
-                <p>Formation Militaire</p>
-            </div>
-            <div class="process-step">
-                <h4>4️⃣ Engagement</h4>
-                <p>Bienvenue au Régiment</p>
-            </div>
-        </div>
-
+    <section id="recrutement">
+        <h2>Recrutement</h2>
         <form class="recruitment-form" onsubmit="handleSubmit(event)">
             <div class="form-group">
-                <label for="name">Nom de Soldat</label>
+                <label for="name">Nom (In-Game)</label>
                 <input type="text" id="name" name="name" required>
             </div>
-
             <div class="form-group">
-                <label for="discord">Discord ID</label>
-                <input type="text" id="discord" name="discord" required>
+                <label for="discord">Discord</label>
+                <input type="text" id="discord" name="discord" placeholder="Exemple#1234" required>
             </div>
-
             <div class="form-group">
-                <label for="experience">Expérience Militaire</label>
-                <select id="experience" name="experience" required>
-                    <option value="">-- Sélectionne --</option>
-                    <option value="novice">Novice</option>
-                    <option value="intermediaire">Intermédiaire</option>
-                    <option value="confirme">Confirmé</option>
-                    <option value="expert">Expert</option>
-                </select>
+                <label for="experience">Expérience Foxhole</label>
+                <input type="text" id="experience" name="experience" placeholder="Débutant / Intermédiaire / Expérimenté">
             </div>
-
             <div class="form-group">
-                <label for="motivation">Motivation</label>
+                <label for="motivation">Motivation (pourquoi rejoindre ?)</label>
                 <textarea id="motivation" name="motivation" required></textarea>
             </div>
-
-            <button type="submit" class="submit-btn">Soumettre Candidature</button>
+            <button type="submit" class="form-submit">🎖️ Candidater</button>
         </form>
     </section>
 
     <!-- ========== FOOTER ========== -->
     <footer>
-        <p>© 2026 82ème Régiment de Grenadier à Pied</p>
-        <p>Tous droits réservés</p>
-        <p class="footer-motto">Honneur • Courage • Discipline</p>
+        <div class="footer-content">
+            <h3 style="color: #d4af37; margin-bottom: 1rem;">82ème Régiment Colonial</h3>
+            <p>Pro Patria Libertas - Pour la Patrie et la Liberté</p>
+            <p style="font-size: 0.9rem; color: #a0a0a0;">Foxhole | 2026</p>
+            <a href="https://discord.gg/dYntFu9KgY" target="_blank" class="discord-link">
+                💬 Rejoindre le Discord
+            </a>
+        </div>
     </footer>
 
-    <script src="script.js"></script>
+    <script>
+        // ========== CARTE INTERACTIVE ==========
+        function initMap() {
+            const mapElement = document.getElementById('foxhole-map');
+            mapElement.innerHTML = '';
+
+            // Création des marqueurs de spawn
+            const colonialSpawn = document.createElement('div');
+            colonialSpawn.className = 'marker marker-colonial';
+            colonialSpawn.style.top = '80%';
+            colonialSpawn.style.left = '20%';
+            colonialSpawn.innerHTML = '💙<div class="marker-info">Spawn Colonial (Sud)</div>';
+            mapElement.appendChild(colonialSpawn);
+
+            const wardenSpawn = document.createElement('div');
+            wardenSpawn.className = 'marker marker-warden';
+            wardenSpawn.style.top = '20%';
+            wardenSpawn.style.left = '80%';
+            wardenSpawn.innerHTML = '🔴<div class="marker-info">Spawn Warden (Nord)</div>';
+            mapElement.appendChild(wardenSpawn);
+
+            // Marqueurs supplémentaires de positions
+            const positions = [
+                { top: '50%', left: '50%', name: 'Centre Map', side: 'neutral' }
+            ];
+
+            positions.forEach(pos => {
+                const marker = document.createElement('div');
+                marker.className = 'marker';
+                marker.style.top = pos.top;
+                marker.style.left = pos.left;
+                marker.style.background = '#d4af37';
+                marker.style.color = '#0f1428';
+                marker.innerHTML = `📍<div class="marker-info">${pos.name}</div>`;
+                mapElement.appendChild(marker);
+            });
+        }
+
+        function resetMap() {
+            initMap();
+            alert('🗺️ Carte réinitialisée !');
+        }
+
+        // ========== FORMULAIRE RECRUTEMENT ==========
+        function handleSubmit(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const discord = document.getElementById('discord').value;
+            const experience = document.getElementById('experience').value;
+            const motivation = document.getElementById('motivation').value;
+
+            console.log('Candidature reçue:', {
+                name,
+                discord,
+                experience,
+                motivation
+            });
+
+            alert(`✅ Candidature envoyée avec succès, ${name} !\n\nNous examinons votre profil et vous contactons bientôt sur Discord. Bienvenue soldat ! 🎖️`);
+            
+            document.querySelector('.recruitment-form').reset();
+        }
+
+        // ========== INITIALISATION ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            initMap();
+        });
+    </script>
 </body>
 </html>
